@@ -71,7 +71,7 @@ impl ksni::Tray for Tray {
         }
     }
 
-    fn activate(&mut self, _x: i32, _y: i32) {
+    fn activate(&mut self, _x: i32, _y: i32, _xdg_token: Option<String>) {
         let _ = self.asked.send(Asked::Open);
     }
 
@@ -79,7 +79,7 @@ impl ksni::Tray for Tray {
         vec![
             StandardItem {
                 label: "Open Photo Sync".to_string(),
-                activate: Box::new(|tray: &mut Self| {
+                activate: Box::new(|tray: &mut Self, _xdg_token| {
                     let _ = tray.asked.send(Asked::Open);
                 }),
                 ..StandardItem::default()
@@ -87,7 +87,7 @@ impl ksni::Tray for Tray {
             .into(),
             StandardItem {
                 label: "Pair a new phone".to_string(),
-                activate: Box::new(|tray: &mut Self| {
+                activate: Box::new(|tray: &mut Self, _xdg_token| {
                     let _ = tray.asked.send(Asked::Pair);
                 }),
                 ..StandardItem::default()
@@ -96,7 +96,7 @@ impl ksni::Tray for Tray {
             MenuItem::Separator,
             StandardItem {
                 label: "Quit".to_string(),
-                activate: Box::new(|tray: &mut Self| {
+                activate: Box::new(|tray: &mut Self, _xdg_token| {
                     let _ = tray.asked.send(Asked::Quit);
                 }),
                 ..StandardItem::default()
